@@ -1,5 +1,48 @@
 @import "tailwindcss";
 
+.home-seo-article h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary, #09090b);
+}
+
+.home-seo-article p,
+.home-seo-article li {
+  margin-bottom: 0.65rem;
+}
+
+.home-prerender-shell {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.home-prerender-shell h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.home-prerender-lead {
+  font-size: 1.0625rem;
+  color: #52525b;
+  margin-bottom: 1.5rem;
+}
+
+.home-prerender-note {
+  font-size: 0.9375rem;
+  color: #52525b;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 1rem;
+  background: #f4f4f5;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

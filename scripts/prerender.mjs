@@ -1,5 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import {
+  buildHomeFaqJsonLd,
+  buildHomePrerenderHtml,
+  HOME_META_DESCRIPTION,
+} from './home-seo-content.mjs'
 
 const HOST = 'https://free-heic-to-jpg.web-free.site'
 const dist = path.resolve('dist')
@@ -9,12 +14,12 @@ const pages = [
   {
     path: '/',
     title: 'Free HEIC to JPG Converter — Batch HEIC/HEIF in Your Browser',
-    description:
-      'Convert iPhone HEIC and HEIF photos to JPG or PNG locally. Batch convert, quality slider, ZIP download. No upload, no sign-up.',
+    description: HOME_META_DESCRIPTION,
     h1: 'Free HEIC to JPG Converter',
     snippet:
       '<p>Turn Apple HEIC photos into universal JPG files entirely in your browser. Files never leave your device.</p>',
     faqJsonLd: true,
+    homeShell: true,
   },
   {
     path: '/heic-to-png',
@@ -90,7 +95,7 @@ function buildJsonLd(page) {
     description: page.description,
   }
   if (!page.faqJsonLd) return JSON.stringify(app)
-  const faq = {
+  const faq = page.homeShell ? buildHomeFaqJsonLd() : {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
@@ -134,8 +139,13 @@ function buildPage(page) {
   } else {
     html = html.replace('</head>', `    <link rel="canonical" href="${url}" />\n  </head>`)
   }
-  const seoBlock = `<section id="seo-prerender" class="seo-prerender sr-only"><h1>${page.h1}</h1>${page.snippet}</section>`
-  html = html.replace('<div id="root"></div>', `${seoBlock}\n    <div id="root"></div>`)
+  if (page.homeShell) {
+    const shell = buildHomePrerenderHtml()
+    html = html.replace('<div id="root"></div>', `<div id="root">${shell}</div>`)
+  } else {
+    const seoBlock = `<section id="seo-prerender" class="seo-prerender sr-only"><h1>${page.h1}</h1>${page.snippet}</section>`
+    html = html.replace('<div id="root"></div>', `${seoBlock}\n    <div id="root"></div>`)
+  }
   const ld = `<script type="application/ld+json">${buildJsonLd(page)}</script>`
   if (html.includes('id="jsonld-main"')) {
     html = html.replace(/<script type="application\/ld\+json" id="jsonld-main">[\s\S]*?<\/script>/, ld)
