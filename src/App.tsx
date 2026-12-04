@@ -3,7 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { FormatPairPage } from './pages/FormatPairPage';
-import { HowToPage, HOW_TO_PAGES } from './pages/HowToPage';
+import { HowToPage, getHowToRouteConfig } from './pages/HowToPage';
 import { AboutPage } from './pages/AboutPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -247,7 +247,7 @@ export function App() {
         />
       );
     }
-    const howTo = HOW_TO_PAGES[normalizedPath];
+    const howTo = getHowToRouteConfig(normalizedPath);
     if (howTo) {
       return <HowToPage {...howTo} {...converterProps} />;
     }

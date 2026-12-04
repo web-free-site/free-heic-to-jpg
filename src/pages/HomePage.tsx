@@ -3,6 +3,7 @@ import { ShieldCheck, Lock } from 'lucide-react';
 import { Dropzone } from '../components/Dropzone';
 import { BatchConverter } from '../components/BatchConverter';
 import { HomeSeoSection } from '../components/HomeSeoSection';
+import { HomeGuidesSection } from '../components/HomeGuidesSection';
 import { HOME_H1, HOME_HERO_LEAD } from '../content/homeSeoData';
 import type { ImageItem, TargetFormat } from '../types';
 
@@ -51,6 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {items.length > 0 ? <BatchConverter items={items} {...converterProps} /> : null}
 
+      <HomeGuidesSection />
       <HomeSeoSection />
     </div>
   );

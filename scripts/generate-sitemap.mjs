@@ -6,6 +6,8 @@ const paths = [
   '/',
   '/heic-to-png',
   '/how-to-convert-heic-to-jpg-in-the-browser',
+  '/how-to-convert-heic-to-jpg-on-windows',
+  '/how-to-stop-iphone-saving-photos-as-heic',
   '/convert-heic-to-jpg-on-windows-11',
   '/bulk-convert-heic-to-jpg',
   '/privacy',

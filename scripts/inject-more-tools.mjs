@@ -27,6 +27,8 @@ const BLOCK = `
   <div class="wf-mt-grid">
     <div class="wf-mt-cat wf-mt-guides"><h3>Guides on this site</h3><ul>
       <li><a href="/how-to-convert-heic-to-jpg-in-the-browser/">How to convert HEIC to JPG in the browser</a></li>
+      <li><a href="/how-to-convert-heic-to-jpg-on-windows/">How to convert HEIC to JPG on Windows</a></li>
+      <li><a href="/how-to-stop-iphone-saving-photos-as-heic/">Stop iPhone saving photos as HEIC</a></li>
       <li><a href="/convert-heic-to-jpg-on-windows-11/">Convert HEIC to JPG on Windows 11</a></li>
       <li><a href="/bulk-convert-heic-to-jpg/">Bulk convert HEIC to JPG</a></li>
     </ul></div>

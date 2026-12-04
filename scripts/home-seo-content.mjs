@@ -37,6 +37,8 @@ export const HOME_FAQ = [
 
 const INTERNAL_LINKS = [
   { href: '/how-to-convert-heic-to-jpg-in-the-browser', label: 'How to convert HEIC to JPG in the browser' },
+  { href: '/how-to-convert-heic-to-jpg-on-windows', label: 'How to convert HEIC to JPG on Windows' },
+  { href: '/how-to-stop-iphone-saving-photos-as-heic', label: 'Stop iPhone saving photos as HEIC' },
   { href: '/convert-heic-to-jpg-on-windows-11', label: 'Convert HEIC to JPG on Windows 11' },
   { href: '/bulk-convert-heic-to-jpg', label: 'Bulk convert HEIC to JPG' },
   { href: '/heic-to-png', label: 'HEIC to PNG converter' },

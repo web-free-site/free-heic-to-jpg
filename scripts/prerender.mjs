@@ -5,6 +5,7 @@ import {
   buildHomePrerenderHtml,
   HOME_META_DESCRIPTION,
 } from './home-seo-content.mjs'
+import { LONG_FORM_GUIDE_PRERENDER, buildHowToGuideJsonLd } from './how-to-guides.mjs'
 
 const HOST = 'https://free-heic-to-jpg.web-free.site'
 const dist = path.resolve('dist')
@@ -51,6 +52,7 @@ const pages = [
     h1: 'Bulk convert HEIC to JPG',
     snippet: '<p>Select multiple .heic/.heif files, set output quality, run batch conversion, and download a ZIP archive.</p>',
   },
+  ...LONG_FORM_GUIDE_PRERENDER,
   {
     path: '/privacy',
     title: 'Privacy Policy — Free HEIC to JPG Converter',
@@ -83,6 +85,9 @@ const pages = [
 ]
 
 function buildJsonLd(page) {
+  if (page.howToSteps?.length && page.faqs?.length) {
+    return buildHowToGuideJsonLd(page)
+  }
   const app = {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -121,7 +126,10 @@ function buildJsonLd(page) {
 }
 
 function buildPage(page) {
-  const url = HOST + (page.path === '/' ? '/' : page.path)
+  const url =
+    page.path === '/'
+      ? HOST + '/'
+      : HOST + page.path + (page.trailingSlash ? '/' : '')
   let html = baseHtml
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
   html = html.replace(

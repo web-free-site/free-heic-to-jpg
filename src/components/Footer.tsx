@@ -1,18 +1,13 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { SITE } from '../site';
+import { ALL_GUIDE_PATHS, GUIDE_NAV_LABELS } from '../content/howToGuidesData';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const guides = [
-    { label: 'How to convert in the browser', path: '/how-to-convert-heic-to-jpg-in-the-browser' },
-    { label: 'Windows 11 HEIC guide', path: '/convert-heic-to-jpg-on-windows-11' },
-    { label: 'Bulk HEIC conversion', path: '/bulk-convert-heic-to-jpg' },
-  ];
-
   return (
     <footer className="border-t border-zinc-200/80 dark:border-white/10 bg-white/60 dark:bg-black/60 backdrop-blur-xl mt-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -52,14 +47,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div>
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider mb-3">Guides</h3>
             <ul className="space-y-2 text-sm">
-              {guides.map((g) => (
-                <li key={g.path}>
+              {ALL_GUIDE_PATHS.map((path) => (
+                <li key={path}>
                   <button
                     type="button"
-                    onClick={() => onNavigate(g.path)}
+                    onClick={() => onNavigate(path)}
                     className="text-zinc-600 dark:text-zinc-400 hover:text-emerald-500 text-left"
                   >
-                    {g.label}
+                    {GUIDE_NAV_LABELS[path]}
                   </button>
                 </li>
               ))}

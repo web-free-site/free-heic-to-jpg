@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Sun, Moon, Menu, X, ChevronDown, ImageIcon } from 'lucide-react';
 import { SITE } from '../site';
+import { ALL_GUIDE_PATHS, GUIDE_NAV_LABELS } from '../content/howToGuidesData';
 
 interface NavbarProps {
   currentPath: string;
@@ -9,11 +10,10 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
-const GUIDES = [
-  { label: 'How to convert in the browser', path: '/how-to-convert-heic-to-jpg-in-the-browser' },
-  { label: 'HEIC on Windows 11', path: '/convert-heic-to-jpg-on-windows-11' },
-  { label: 'Bulk convert HEIC', path: '/bulk-convert-heic-to-jpg' },
-];
+const GUIDES = ALL_GUIDE_PATHS.map((path) => ({
+  label: GUIDE_NAV_LABELS[path],
+  path,
+}));
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPath,
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               Guides <ChevronDown className="w-4 h-4" />
             </button>
             {guidesOpen ? (
-              <div className="absolute right-0 mt-2 w-64 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-xl p-2 z-50">
+              <div className="absolute right-0 mt-2 w-72 max-h-[min(70vh,24rem)] overflow-y-auto rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-xl p-2 z-50">
                 {GUIDES.map((g) => (
                   <button
                     key={g.path}

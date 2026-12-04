@@ -3,6 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { Dropzone } from '../components/Dropzone';
 import { BatchConverter } from '../components/BatchConverter';
 import type { ImageItem } from '../types';
+import { LONG_FORM_HOW_TO_GUIDES, type LongFormHowToGuide } from '../content/howToGuidesData';
 
 export type HowToConfig = {
   path: string;
@@ -53,6 +54,62 @@ export const HOW_TO_PAGES: Record<string, HowToConfig> = {
   },
 };
 
+function HtmlParagraph({ html }: { html: string }) {
+  return <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+function LongFormGuideBody({ guide }: { guide: LongFormHowToGuide }) {
+  return (
+    <article className="how-to-guide-article space-y-8 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed border-t border-zinc-200/80 dark:border-white/10 pt-8 [&_a]:text-emerald-700 [&_a]:dark:text-emerald-400 [&_a]:font-semibold [&_a:hover]:underline">
+      {guide.sections.map((section) => (
+        <section key={section.heading} className="space-y-3">
+          <h2 className="text-xl font-bold text-zinc-950 dark:text-white">{section.heading}</h2>
+          {section.paragraphs.map((p) => (
+            <HtmlParagraph key={p.slice(0, 48)} html={p} />
+          ))}
+          {section.orderedSteps?.length ? (
+            <ol className="list-decimal pl-5 space-y-2">
+              {section.orderedSteps.map((step) => (
+                <li key={step} dangerouslySetInnerHTML={{ __html: step }} />
+              ))}
+            </ol>
+          ) : null}
+          {section.bullets?.length ? (
+            <ul className="list-disc pl-5 space-y-2">
+              {section.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ))}
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-zinc-950 dark:text-white">Frequently asked questions</h2>
+        <div className="space-y-4">
+          {guide.faqs.map((f) => (
+            <div
+              key={f.q}
+              className="rounded-xl border border-zinc-200/80 dark:border-white/10 p-4 bg-white/70 dark:bg-[#0A0A0C]/70"
+            >
+              <h3 className="font-bold text-zinc-950 dark:text-white text-base mb-2">{f.q}</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="text-sm">
+        Ready to convert? Use the tool above or{' '}
+        <a href="/" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
+          open the free HEIC to JPG converter homepage
+        </a>
+        . More utilities are listed in the More free tools section at the bottom of this page.
+      </p>
+    </article>
+  );
+}
+
 interface Props extends HowToConfig {
   items: ImageItem[];
   onFilesSelected: (files: File[]) => void;
@@ -67,6 +124,7 @@ interface Props extends HowToConfig {
 }
 
 export const HowToPage: React.FC<Props> = ({
+  path,
   title,
   intro,
   steps,
@@ -75,11 +133,14 @@ export const HowToPage: React.FC<Props> = ({
   onFilesSelected,
   ...rest
 }) => {
+  const longForm = LONG_FORM_HOW_TO_GUIDES[path];
+
   return (
     <div className="space-y-10 max-w-3xl mx-auto">
       <header className="space-y-4">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{title}</h1>
         <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{intro}</p>
+        <h2 className="text-lg font-bold text-zinc-950 dark:text-white pt-2">Quick steps</h2>
         <ol className="list-decimal pl-5 space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
           {steps.map((step) => (
             <li key={step}>{step}</li>
@@ -99,6 +160,22 @@ export const HowToPage: React.FC<Props> = ({
 
       <Dropzone onFilesSelected={onFilesSelected} isProcessing={rest.isProcessingAll} heicOnly />
       {items.length > 0 ? <BatchConverter items={items} {...rest} /> : null}
+
+      {longForm ? <LongFormGuideBody guide={longForm} /> : null}
     </div>
   );
 };
+
+export function getHowToRouteConfig(normalizedPath: string): HowToConfig | undefined {
+  const longForm = LONG_FORM_HOW_TO_GUIDES[normalizedPath];
+  if (longForm) {
+    return {
+      path: longForm.path,
+      title: longForm.title,
+      intro: longForm.intro,
+      steps: longForm.steps,
+      tips: longForm.tips,
+    };
+  }
+  return HOW_TO_PAGES[normalizedPath];
+}
